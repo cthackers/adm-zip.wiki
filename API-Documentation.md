@@ -1,5 +1,5 @@
 * [ADM-ZIP](ADM-ZIP)
-* ZipFile
+* [ZipFile](ZipFile)
 * ZipEntry
 * Headers
   * Data Header
