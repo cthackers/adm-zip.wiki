@@ -1,6 +1,6 @@
 * [ADM-ZIP](ADM-ZIP)
 * [ZipFile](ZipFile)
-* ZipEntry
+* [ZipEntry](ZipEntry)
 * Headers
   * Data Header
   * Entry Header
