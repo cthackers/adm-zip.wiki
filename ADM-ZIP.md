@@ -30,7 +30,7 @@ Extracts the given ``entry`` from the archive and returns the content as a Buffe
 
 The ``entry`` argument can be either a ZipEntry object or String with the entry name.
 
-### [Buffer] readFileAsync(Object entry, Function callback)
+### [void] readFileAsync(Object entry, Function callback)
 Asynchronous ``readFile``
 
 ### [String] readAsText(Object entry, String encoding = 'utf8')
@@ -51,7 +51,7 @@ zip.getEntries().forEach(function(entry) {
 });
 ```
 
-### [String] readAsTextAsync(Object entry, Function callback, String encoding = 'utf8')
+### [void] readAsTextAsync(Object entry, Function callback, String encoding = 'utf8')
 Asynchronous ``readAsText``
 
 ### [void] deleteFile(Object entry, Boolean writeZip = false)
