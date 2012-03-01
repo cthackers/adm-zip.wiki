@@ -65,7 +65,7 @@ Adds a comment to the zip. The zip must be rewritten after adding the comment.
 ### [String] getZipComment( )
 Returns the zip comment
 
-### [void] addZipEntryComment(Object entry, String comment, Boolean writeZip = false)
+### [void] addZipEntryComment(Object entry, String comment)
 Adds a comment to a specified ``entry``. The zip must be rewritten after adding the comment and the comment cannot exceed 65535 characters in length.
 
 The ``entry`` argument can be either a ZipEntry object or String with the entry name.
@@ -75,13 +75,23 @@ Returns the comment of the specified ``entry``.
 
 The ``entry`` argument can be either a ZipEntry object or String with the entry name.
 
-### [void] updateFile(Object entry, Buffer content, Boolean writeZip = false)
+### [void] updateFile(Object entry, Buffer content)
+Updates the content of an existing entry inside the archive. The zip must be rewritten after updating the content
 
-### [void] addLocalFile(String localPath, Boolean writeZip = false)
+The ``entry`` argument can be either a ZipEntry object or String with the entry name.
 
-### [void] addLocalFolder(String localPath, Boolean writeZip = false)
+### [void] addLocalFile(String localPath)
+Adds a file from the disk to the archive.
 
-### [void] addFile(String entryName, Buffer content, String comment = '', Boolean writeZip = false)
+### [void] addLocalFolder(String localPath)
+Adds a local directory and all its nested files and directories to the archive
+
+### [void] addFile(String entryName, Buffer content, String comment, Number attr)
+Allows you to programmatically create a entry (file or directory) in the zip file.
+
+If you want to create a directory the ``entryName`` must end in / and a null buffer should be provided.
+
+``comment`` and ``attributes`` are optional.
 
 ### [void] extractEntryTo(Object entry, String targetPath, Boolean maintainEntryPath = true, Boolean overwrite = false)
 Etracts the given ``entry`` to the given ``targetPath``. If the ``entry`` is a directory inside the archive, the entire directory and it's subdirectories will be extracted
@@ -104,5 +114,7 @@ Extracts the entire archive to location specifed by ``targetPath``.
 If the files to be extracted already exist at the target path, the files may be overwritten if specified so by the ``overwrite`` argument
 
 ### [void] writeZip(String targetFileName)
+Writes the newly created zip file to disk at the specified location or if a zip was opened and no ``targetFileName`` is provided, it will overwrite the opened zip.
 
 ### [Buffer] toBuffer()
+Returns the content of the entire zip file as a Buffer object
