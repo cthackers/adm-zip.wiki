@@ -52,7 +52,7 @@ zip.getEntries().forEach(function(entry) {
 ```
 
 ### [String] readAsTextAsync(Object entry, Function callback, String encoding = 'utf8')
-Asynchronous readAsText
+Asynchronous ``readAsText``
 
 ### [void] deleteFile(Object entry, Boolean writeZip = false)
 
