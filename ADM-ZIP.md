@@ -30,6 +30,9 @@ Extracts the given ``entry`` from the archive and returns the content as a Buffe
 
 The ``entry`` argument can be either a ZipEntry object or String with the entry name.
 
+### [Buffer] readFileAsync(Object entry, Function callback)
+Asynchronous ``readFile``
+
 ### [String] readAsText(Object entry, String encoding = 'utf8')
 Extracts the given ``entry`` from the archive and returns the content as plain text in the given ``encoding``. If no encoding is specified, **utf8** will be used
 
@@ -47,6 +50,9 @@ zip.getEntries().forEach(function(entry) {
     console.log(zip.readAsText(entry)); // outputs the decompressed content of the entry  
 });
 ```
+
+### [String] readAsTextAsync(Object entry, Function callback, String encoding = 'utf8')
+Asynchronous readAsText
 
 ### [void] deleteFile(Object entry, Boolean writeZip = false)
 
