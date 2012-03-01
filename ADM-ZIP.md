@@ -54,15 +54,26 @@ zip.getEntries().forEach(function(entry) {
 ### [void] readAsTextAsync(Object entry, Function callback, String encoding = 'utf8')
 Asynchronous ``readAsText``
 
-### [void] deleteFile(Object entry, Boolean writeZip = false)
+### [void] deleteFile(Object entry)
+Remove the entry from the file or the entry and all it's nested directories and files if the given entry is a directory
 
-### [void] addZipComment(String comment, Boolean writeZip = false)
+The ``entry`` argument can be either a ZipEntry object or String with the entry name.
+
+### [void] addZipComment(String comment)
+Adds a comment to the zip. The zip must be rewritten after adding the comment.
 
 ### [String] getZipComment( )
+Returns the zip comment
 
 ### [void] addZipEntryComment(Object entry, String comment, Boolean writeZip = false)
+Adds a comment to a specified ``entry``. The zip must be rewritten after adding the comment and the comment cannot exceed 65535 characters in length.
+
+The ``entry`` argument can be either a ZipEntry object or String with the entry name.
 
 ### [void] getZipEntryComment(Object entry)
+Returns the comment of the specified ``entry``.
+
+The ``entry`` argument can be either a ZipEntry object or String with the entry name.
 
 ### [void] updateFile(Object entry, Buffer content, Boolean writeZip = false)
 
