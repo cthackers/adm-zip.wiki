@@ -12,8 +12,8 @@
   * [addZipEntryComment(entry, comment)](#a12)
   * [getZipEntryComment(entry)](#a13)
   * [updateFile(entry, content)](#a14)
-  * [addLocalFile(localPath)](#a15)
-  * [addLocalFolder(localPath)](#a16)
+  * [addLocalFile(localPath, zipPath)](#a15)
+  * [addLocalFolder(localPath, zipPath)](#a16)
   * [addFile(entryName, content, comment, attr)](#a17)
   * [extractEntryTo(entry, targetPath, maintainEntryPath, overwrite)](#a18)
   * [extractAllTo(targetPath, overwrite)](#a19)
@@ -117,11 +117,11 @@ Updates the content of an existing entry inside the archive. The zip must be rew
 The ``entry`` argument can be either a ZipEntry object or String with the entry name.
 
 <a name="wiki-a15" />
-### [void] addLocalFile(String localPath)
+### [void] addLocalFile(String localPath, String zipPath)
 Adds a file from the disk to the archive.
 
 <a name="wiki-a16" />
-### [void] addLocalFolder(String localPath)
+### [void] addLocalFolder(String localPath, String zipPath)
 Adds a local directory and all its nested files and directories to the archive
 
 <a name="wiki-a17" />
