@@ -18,7 +18,7 @@
   * [extractEntryTo(entry, targetPath, maintainEntryPath, overwrite)](#a18)
   * [extractAllTo(targetPath, overwrite)](#a19)
   * [writeZip(targetFileName)](#a20)
-  * [toBuffer()](#a21)
+  * [toBuffer(onSuccess, onFail, onItemStart,onItemEnd)](#a21)
 
 <a name="wiki-a1" />
 ADM-ZIP is the main and the only class that should be used. It provides almost all methods required for you to use with a zip archive.
@@ -159,5 +159,10 @@ If the files to be extracted already exist at the target path, the files may be 
 Writes the newly created zip file to disk at the specified location or if a zip was opened and no ``targetFileName`` is provided, it will overwrite the opened zip.
 
 <a name="wiki-a21" />
-### [Buffer] toBuffer()
+### [Buffer] toBuffer(Function onSuccess, Function onFail, Function onItemStart, Function onItemEnd)
 Returns the content of the entire zip file as a Buffer object
+In asyn mode:
+onSuccess(Buffer buffer)
+onFail(String error);
+onItemStart(String fileName);
+onItemEnd(String fileName);
