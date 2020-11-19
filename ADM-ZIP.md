@@ -1,24 +1,24 @@
 * [adm-zip.js](#Introduction)
-  * [constructor(filePath)](#constructor(filePath))
-  * [getEntries()](#<array>\ getEntries())
-  * [getEntry(name)](#<ZipObject>\ getEntry(String\ name))
-  * [readFile(entry)](#\<Buffer\>\ readFile(Object\ entry))
-  * [readFileAsync(entry, callback)](#<void>\ readFileAsync(Object\ entry,\ Function\ callback))
-  * [readAsText(entry, encoding)](#\<String>\ readAsText(Object\ entry,\ String\ encoding\ =\ 'utf8'))
-  * [readAsTextAsync(entry, callback, encoding)](#<void>\ readAsTextAsync(Object\ entry,\ Function\ callback,\ String\ encoding\ =\ 'utf8'))
-  * [deleteFile(entry)](#<void>\ deleteFile(Object\ entry))
-  * [addZipComment(comment)](#<void>\ addZipComment(String\ comment))
-  * [getZipComment( )](#<String>\ getZipComment(\ ))
-  * [addZipEntryComment(entry, comment)](#<void>\ addZipEntryComment(Object\ entry,\ String\ comment))
-  * [getZipEntryComment(entry)](#<void>\ getZipEntryComment(Object\ entry))
-  * [updateFile(entry, content)](#<void>\ updateFile(Object\ entry,\ Buffer\ content))
-  * [addLocalFile(localPath, zipPath)](#<void>\ addLocalFile(String\ localPath,\ String\ zipPath))
-  * [addLocalFolder(localPath, zipPath)](#<void>\ addLocalFolder(String\ localPath,\ String\ zipPath))
-  * [addFile(entryName, content, comment, attr)](#<void>\ addFile(String\ entryName,\ Buffer\ content,\ String\ comment,\ Number\ attr))
-  * [extractEntryTo(entry, targetPath, maintainEntryPath, overwrite)](#<void>\ extractEntryTo(Object\ entry,\ String\ targetPath,\ Boolean\ maintainEntryPath\ =\ true,\ Boolean\ overwrite\ =\ false))
-  * [extractAllTo(targetPath, overwrite)](#<void>\ extractAllTo(String\ targetPath,\ Boolean\ overwrite\ =\ false))
-  * [writeZip(targetFileName)](#<void>\ writeZip(String\ targetFileName))
-  * [toBuffer(onSuccess, onFail, onItemStart, onItemEnd)](#<Buffer>\ toBuffer(Function\ onSuccess,\ Function\ onFail,\ Function\ onItemStart,\ Function\ onItemEnd))
+  * constructor(filePath)
+  * getEntries(): Array
+  * getEntry(name): ZipObject
+  * readFile(entry): Buffer
+  * readFileAsync(entry, callback)
+  * readAsText(entry, encoding = 'utf8')
+  * readAsTextAsync(entry, callback, encoding = 'utf8')
+  * deleteFile(entry)
+  * addZipComment(comment)
+  * getZipComment(): String
+  * addZipEntryComment(entry, comment)
+  * getZipEntryComment(entry): String
+  * updateFile(entry, content)
+  * addLocalFile(localPath, zipPath)
+  * addLocalFolder(localPath, zipPath)
+  * addFile(entryName, content, comment, attr)
+  * extractEntryTo(entry, targetPath, maintainEntryPath, overwrite = false)
+  * extractAllTo(targetPath, overwrite = false)
+  * writeZip(targetFileName)
+  * toBuffer(onSuccess, onFail, onItemStart, onItemEnd): Buffer
 
 ### Introduction
 ADM-ZIP is the main and the only class that should be used. It provides almost all methods required for you to use with a zip archive.
@@ -42,7 +42,7 @@ var zip = new Zip("local_file.zip");
 var zip = new Zip();
 ```
 
-#### \<array\> getEntries()
+#### getEntries(): Array
 Returns an array of ZipEntry objects representing the files and folders inside the archive.
 
 #### \<ZipObject\> getEntry(String name)
