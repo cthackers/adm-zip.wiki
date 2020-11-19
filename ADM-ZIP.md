@@ -15,7 +15,7 @@
   * addLocalFile(localPath, zipPath)
   * addLocalFolder(localPath, zipPath)
   * addFile(entryName, content, comment, attr)
-  * extractEntryTo(entry, targetPath, maintainEntryPath, overwrite = false)
+  * extractEntryTo(entry, targetPath, maintainEntryPath, overwrite = false, outFileName)
   * extractAllTo(targetPath, overwrite = false)
   * writeZip(targetFileName)
   * toBuffer(onSuccess, onFail, onItemStart, onItemEnd): Buffer
@@ -116,7 +116,7 @@ If you want to create a directory the ``entryName`` must end in / and a null buf
 
 ``comment`` and ``attributes`` are optional.
 
-#### \<void\> extractEntryTo(Object entry, String targetPath, Boolean maintainEntryPath = true, Boolean overwrite = false)
+#### \<void\> extractEntryTo(Object entry, String targetPath, Boolean maintainEntryPath = true, Boolean overwrite = false, String outFileName)
 Extracts the given ``entry`` to the given ``targetPath``. If the ``entry`` is a directory inside the archive, the entire directory and it's subdirectories will be extracted.
 
 The ``entry`` argument can be either a ZipEntry object or String with the entry name.
@@ -129,6 +129,9 @@ zip.extractEntryTo("folder/subfolder/myfile.txt", "/home/user/", true, true);
 
 // will extract the file myfile.txt from the archive to /home/user/myfile.txt
 zip.extractEntryTo("folder/subfolder/myfile.txt", "/home/user/", false, true);
+
+// will extract the file newname.txt from the archive to /home/user/myfile.txt
+zip.extractEntryTo("folder/subfolder/myfile.txt", "/home/user/", false, true, "newname.txt");
 ```
 
 #### \<void\> extractAllTo(String targetPath, Boolean overwrite = false)
